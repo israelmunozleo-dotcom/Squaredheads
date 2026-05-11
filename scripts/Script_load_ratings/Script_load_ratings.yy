@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script_load_ratings",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script_load_ratings",
+  "parent":{
+    "name":"SQ_HD_18",
+    "path":"SQ_HD_18.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script_GetUnstuck_special",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script_GetUnstuck_special",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script_save_progress",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script_save_progress",
+  "parent":{
+    "name":"SQ_HD_18",
+    "path":"SQ_HD_18.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
