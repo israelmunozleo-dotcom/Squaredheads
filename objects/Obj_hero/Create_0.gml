@@ -4,6 +4,7 @@ initialX=x
 initialY=y
 xSpeed = 0;
 ySpeed =0;
+Script_apply_hero_skin()
 /// QUANTUM SHIFT MECHANICS
 effectivness=0
 activated = false;

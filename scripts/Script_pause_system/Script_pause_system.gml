@@ -34,7 +34,10 @@ if ((keyboard_check_pressed(vk_escape) || gamepad_button_check_pressed(0, gp_sta
     } else {
 		
         instance_activate_all();
-		instance_deactivate_object(Obj_pause_button)
+		Script_apply_hero_skin()
+		with (Obj_pause_button) {
+			instance_destroy()
+		}
 
         global.draw_pause = false;
     }

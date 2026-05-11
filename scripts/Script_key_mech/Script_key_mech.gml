@@ -6,6 +6,7 @@ function Script_key_mech(){
 
 		
 			if grabbed{
+			Script_credit_key_wallet(myKey)
 			global.KeyNumber[myKey]=true
 			
 					}else if !grabbed{

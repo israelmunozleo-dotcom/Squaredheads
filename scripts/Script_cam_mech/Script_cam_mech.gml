@@ -6,6 +6,7 @@ function Script_cam_mech(){
 
 		
 			if 		broken{
+			Script_credit_cam_wallet(myCam)
 			global.CamNumber[myCam]=true
 			
 					}else if !broken{

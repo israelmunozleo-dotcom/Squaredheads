@@ -41,8 +41,11 @@ var action =gamepad_button_check_released(0,gp_face1)
 								image_index=available_colors[4]
 								if action{
 			 instance_activate_all();
+			 Script_apply_hero_skin()
 			    global.draw_pause = false;
-		instance_deactivate_object(Obj_pause_button)
+		with (Obj_pause_button) {
+			instance_destroy()
+		}
 		global.paused=false
 
      
@@ -78,8 +81,11 @@ var action =gamepad_button_check_released(0,gp_face1)
 								
 									if action{
 			 instance_activate_all();
+			 Script_apply_hero_skin()
 			    global.draw_pause = false;
-		instance_deactivate_object(Obj_pause_button)
+		with (Obj_pause_button) {
+			instance_destroy()
+		}
 				global.paused=false
 				global.but2p=false
 				global.but1p=true
@@ -122,6 +128,12 @@ var action =gamepad_button_check_released(0,gp_face1)
 					
 	if global.but3p&& myPlace==3{
 								image_index=available_colors[2]
+								if action{
+									instance_create_depth(camera_get_view_x(view_camera[0]), camera_get_view_y(view_camera[0]), -2, Obj_liberation_screen)
+									with (Obj_pause_button) {
+										instance_destroy()
+									}
+								}
 					if (move_up || move_vertical <- 0.9) && global.canChoose{
 								global.but1p=false
 								global.but2p=true
@@ -146,7 +158,7 @@ var action =gamepad_button_check_released(0,gp_face1)
 					}
 					
 				
-						}else if !global.but3 && myPlace==3 {
+						}else if !global.but3p && myPlace==3 {
 							
 							image_index=available_colors[0]
 							
@@ -161,6 +173,9 @@ var action =gamepad_button_check_released(0,gp_face1)
 				global.but1p=true
 				 global.effectivness=0
 						audio_stop_all()
+						with (Obj_pause_button) {
+							instance_destroy()
+						}
 	
 	
 						room_goto(Rm_Select_stage_1)

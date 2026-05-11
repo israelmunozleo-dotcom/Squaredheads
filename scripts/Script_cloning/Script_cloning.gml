@@ -52,7 +52,7 @@ if instance_exists(Obj_clone){
 
 if (startclonereleased || startclonereleasedpad) && recording  {
 		image_alpha=1
-		sprite_index=Spr_hero
+		sprite_index=global.hero_sprite
     recording = false;
     playback = true;
 		if audio_is_playing(Snd_cloning){

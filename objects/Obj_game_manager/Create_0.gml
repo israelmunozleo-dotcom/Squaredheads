@@ -9,6 +9,14 @@ global.shiftingEnabled=true
 global.visorEnabled=true
 global.radarEnabled=true
 
+global.key_wallet=0
+global.cam_wallet=0
+global.key_wallet_claimed=array_create(0)
+global.cam_wallet_claimed=array_create(0)
+global.equipped_skin=0
+global.hero_sprite=Spr_hero
+global.hero_tint=c_white
+
 
 global.effectivness=0
 
@@ -672,8 +680,6 @@ enum ButtonTypeScenario {
     Scenario39,
     Scenario40,
 }
-
-
 
 
 
