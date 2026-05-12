@@ -93,13 +93,16 @@ global.SC_1_37 = false;
 global.SC_1_38 = false;
 global.SC_1_39 = false;
 global.SC_1_40 = false;
+global.SC_1_41 = false;
+global.SC_1_42 = false;
+global.SC_1_43 = false;
 
 
 /// SCENARIO SELECTION STATE
 global.sc_index = 0; // 0-based (was but1sc = true)
 global.stage_index = 0; // 0-based (was but1wrld = true)
 /// which scenario buttons exist (order on screen)
-global.sc_count = 40;
+global.sc_count = 43;
 global.stage_count = 8;
 /// scenario unlock flags (maps to SC_1_1, SC_1_2, SC_1_3)
 global.sc_unlocked = [
@@ -143,6 +146,9 @@ global.sc_unlocked = [
     global.SC_1_38,
 	global.SC_1_39,
 	global.SC_1_40,
+    global.SC_1_41,
+    global.SC_1_42,
+    global.SC_1_43,
 
 ];
 global.stage_unlocked = [
@@ -198,6 +204,9 @@ global.sc_rooms = [
     Rm_B18,
     Rm_B19,
     Rm_B20,
+    Rm_V120_1,
+    Rm_V120_2,
+    Rm_V120_3,
     
 ];
 
@@ -680,6 +689,4 @@ enum ButtonTypeScenario {
     Scenario39,
     Scenario40,
 }
-
-
 

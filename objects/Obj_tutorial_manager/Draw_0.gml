@@ -79,6 +79,12 @@ if (Exit_anim)
         case Rm_A18: index = 17; break;
 		 case Rm_A19: index = 18; break;
 		 case Rm_A20: index = 19; break;
+        case Rm_B18: index = 37; break;
+        case Rm_B19: index = 38; break;
+        case Rm_B20: index = 39; break;
+        case Rm_V120_1: index = 40; break;
+        case Rm_V120_2: index = 41; break;
+        case Rm_V120_3: index = 42; break;
 	
         // add more as needed
     }
@@ -589,303 +595,330 @@ draw_sprite_ext(
 
 
 
+var start_index = 0;
+var key_count = 0;
+var cam_start_index = 0;
+var cam_count = 0;
+var user_time = 0;
+var time_to_beat = 0;
+var user_clones = 0;
+var clones_to_beat = 0;
+var rating = 0;
 
 switch (room)
 {
     case Rm_A1:
-       var start_index = 0;
-      var  key_count = 2;
+       start_index = 0;
+      key_count = 2;
 	  
-       var cam_start_index = 0;
-      var  cam_count = 2;
+       cam_start_index = 0;
+      cam_count = 2;
 	  
-	  var user_time=global.last_time_A1
-	   var time_to_beat=global.time_to_beat_A1
+	  user_time=global.last_time_A1
+	   time_to_beat=global.time_to_beat_A1
 	   
-	   	 var user_clones=global.total_clones_A1
-	   var clones_to_beat=global.max_clones_A1
+	   	 user_clones=global.total_clones_A1
+	   clones_to_beat=global.max_clones_A1
 	   
-	   var rating= global.rating_A1
+	   rating= global.rating_A1
 	   
     break;
 
     case Rm_A2:
-       var start_index = 2;
-      var  key_count = 1;
+       start_index = 2;
+      key_count = 1;
 	  
-	  var cam_start_index = 2;
-      var  cam_count = 1;
-	  	  var user_time=global.last_time_A2
-	   var time_to_beat=global.time_to_beat_A2
+	  cam_start_index = 2;
+      cam_count = 1;
+	  	  user_time=global.last_time_A2
+	   time_to_beat=global.time_to_beat_A2
 	  
-	  	   	 var user_clones=global.total_clones_A2
-	   var clones_to_beat=global.max_clones_A2
+	  	   	 user_clones=global.total_clones_A2
+	   clones_to_beat=global.max_clones_A2
 	   
-	      var rating= global.rating_A2
+	      rating= global.rating_A2
 	  
     break;
     case Rm_A3:
-       var start_index = 3;
-      var  key_count = 1;
+       start_index = 3;
+      key_count = 1;
 	  
-	  var cam_start_index = 3;
-      var  cam_count = 1;
+	  cam_start_index = 3;
+      cam_count = 1;
 	  
-	    	  var user_time=global.last_time_A3
-	   var time_to_beat=global.time_to_beat_A3
+	    	  user_time=global.last_time_A3
+	   time_to_beat=global.time_to_beat_A3
 	   
-	   	   	 var user_clones=global.total_clones_A3
-	   var clones_to_beat=global.max_clones_A3
+	   	   	 user_clones=global.total_clones_A3
+	   clones_to_beat=global.max_clones_A3
 	   
-	      var rating= global.rating_A3
+	      rating= global.rating_A3
 	   
     break;
     case Rm_A4:
-       var start_index = 4;
-      var  key_count = 1;
+       start_index = 4;
+      key_count = 1;
 	  
-	  	  var cam_start_index = 4;
-      var  cam_count = 1;
+	  	  cam_start_index = 4;
+      cam_count = 1;
 	  
-	    	  var user_time=global.last_time_A4
-	   var time_to_beat=global.time_to_beat_A4
+	    	  user_time=global.last_time_A4
+	   time_to_beat=global.time_to_beat_A4
 	   
-	    	   	 var user_clones=global.total_clones_A4
-	   var clones_to_beat=global.max_clones_A4
+	    	   	 user_clones=global.total_clones_A4
+	   clones_to_beat=global.max_clones_A4
 	   
-	      var rating= global.rating_A4
+	      rating= global.rating_A4
     break;
     case Rm_A5:
-       var start_index = 5;
-      var  key_count = 2;
+       start_index = 5;
+      key_count = 2;
 	  
-	  var cam_start_index = 5;
-      var  cam_count = 3;
+	  cam_start_index = 5;
+      cam_count = 3;
 	  
-	    	  var user_time=global.last_time_A5
-	   var time_to_beat=global.time_to_beat_A5
+	    	  user_time=global.last_time_A5
+	   time_to_beat=global.time_to_beat_A5
 	  
 	  
-	   	   	 var user_clones=global.total_clones_A5
-	   var clones_to_beat=global.max_clones_A5
+	   	   	 user_clones=global.total_clones_A5
+	   clones_to_beat=global.max_clones_A5
 	   
-	      var rating= global.rating_A5
+	      rating= global.rating_A5
     break;
     case Rm_A6:
-       var start_index = 7;
-      var  key_count = 1;
+       start_index = 7;
+      key_count = 1;
 	    
-	  var cam_start_index = 8;
-      var  cam_count = 2;
+	  cam_start_index = 8;
+      cam_count = 2;
 	  
-	    	  var user_time=global.last_time_A6
-	   var time_to_beat=global.time_to_beat_A6
+	    	  user_time=global.last_time_A6
+	   time_to_beat=global.time_to_beat_A6
 	   
-	    	   	 var user_clones=global.total_clones_A6
-	   var clones_to_beat=global.max_clones_A6
+	    	   	 user_clones=global.total_clones_A6
+	   clones_to_beat=global.max_clones_A6
 	  
-	     var rating= global.rating_A6
+	     rating= global.rating_A6
     break;
     case Rm_A7:
-       var start_index = 8;
-      var  key_count = 1;
+       start_index = 8;
+      key_count = 1;
 	  
 	  	    
-	  var cam_start_index = 10;
-      var  cam_count = 2;
+	  cam_start_index = 10;
+      cam_count = 2;
 	  
-	    	  var user_time=global.last_time_A7
-	   var time_to_beat=global.time_to_beat_A7
+	    	  user_time=global.last_time_A7
+	   time_to_beat=global.time_to_beat_A7
 	  
-	   	   	 var user_clones=global.total_clones_A7
-	   var clones_to_beat=global.max_clones_A7
+	   	   	 user_clones=global.total_clones_A7
+	   clones_to_beat=global.max_clones_A7
 	   
-	      var rating= global.rating_A7
+	      rating= global.rating_A7
     break;
     case Rm_A8:
-       var start_index =9;
-      var  key_count = 1;
+       start_index =9;
+      key_count = 1;
 	  	  	    
-	  var cam_start_index = 12;
-      var  cam_count = 2;
+	  cam_start_index = 12;
+      cam_count = 2;
 	  
-	   var user_time=global.last_time_A8
-	   var time_to_beat=global.time_to_beat_A8
-	    	   	 var user_clones=global.total_clones_A8
-	   var clones_to_beat=global.max_clones_A8
+	   user_time=global.last_time_A8
+	   time_to_beat=global.time_to_beat_A8
+	    	   	 user_clones=global.total_clones_A8
+	   clones_to_beat=global.max_clones_A8
 	   
-	      var rating= global.rating_A8
+	      rating= global.rating_A8
 	  
     break;
     case Rm_A9:
-       var start_index =10;
-      var  key_count = 1;
+       start_index =10;
+      key_count = 1;
 	  	  	    
-	  var cam_start_index = 14;
-      var  cam_count = 2;
+	  cam_start_index = 14;
+      cam_count = 2;
 	  
-	  var user_time=global.last_time_A9
-	   var time_to_beat=global.time_to_beat_A9
-	    	   	 var user_clones=global.total_clones_A9
-	   var clones_to_beat=global.max_clones_A9
-	    var rating= global.rating_A9
+	  user_time=global.last_time_A9
+	   time_to_beat=global.time_to_beat_A9
+	    	   	 user_clones=global.total_clones_A9
+	   clones_to_beat=global.max_clones_A9
+	    rating= global.rating_A9
 	  
     break;
     case Rm_A10:
-       var start_index =11;
-      var  key_count = 2;
+       start_index =11;
+      key_count = 2;
 	  	  	  	    
-	  var cam_start_index = 16;
-      var  cam_count = 2;
+	  cam_start_index = 16;
+      cam_count = 2;
 	  
-	  var user_time=global.last_time_A10
-	   var time_to_beat=global.time_to_beat_A10
-	    	   	 var user_clones=global.total_clones_A10
-	   var clones_to_beat=global.max_clones_A10
-	    var rating= global.rating_A10
+	  user_time=global.last_time_A10
+	   time_to_beat=global.time_to_beat_A10
+	    	   	 user_clones=global.total_clones_A10
+	   clones_to_beat=global.max_clones_A10
+	    rating= global.rating_A10
 	  
     break;
     case Rm_A11:
-       var start_index =13;
-      var  key_count = 2;
+       start_index =13;
+      key_count = 2;
 	  
 	  	  	  	    
-	  var cam_start_index = 18;
-      var  cam_count = 2;
+	  cam_start_index = 18;
+      cam_count = 2;
 	  
-	  	  var user_time=global.last_time_A11
-	   var time_to_beat=global.time_to_beat_A11
-	   	   	 var user_clones=global.total_clones_A11
-	   var clones_to_beat=global.max_clones_A11
-	    var rating= global.rating_A11
+	  	  user_time=global.last_time_A11
+	   time_to_beat=global.time_to_beat_A11
+	   	   	 user_clones=global.total_clones_A11
+	   clones_to_beat=global.max_clones_A11
+	    rating= global.rating_A11
     break;
     case Rm_A12:
-       var start_index =15;
-      var  key_count = 1;
+       start_index =15;
+      key_count = 1;
 	  	  	  	  	    
-	  var cam_start_index = 20;
-      var  cam_count = 2;
-	  	  var user_time=global.last_time_A12
-	   var time_to_beat=global.time_to_beat_A12
-	   	   	   	 var user_clones=global.total_clones_A12
-	   var clones_to_beat=global.max_clones_A12
-	    var rating= global.rating_A12
+	  cam_start_index = 20;
+      cam_count = 2;
+	  	  user_time=global.last_time_A12
+	   time_to_beat=global.time_to_beat_A12
+	   	   	   	 user_clones=global.total_clones_A12
+	   clones_to_beat=global.max_clones_A12
+	    rating= global.rating_A12
 	  
     break;
     case Rm_A13:
-       var start_index =16;
-      var  key_count = 2;
+       start_index =16;
+      key_count = 2;
 	  
 	    	  	  	  	    
-	  var cam_start_index = 22;
-      var  cam_count = 3;
+	  cam_start_index = 22;
+      cam_count = 3;
 	  
-	  	  var user_time=global.last_time_A13
-	   var time_to_beat=global.time_to_beat_A13
-	   	   	   	 var user_clones=global.total_clones_A13
-	   var clones_to_beat=global.max_clones_A13
-	    var rating= global.rating_A13
+	  	  user_time=global.last_time_A13
+	   time_to_beat=global.time_to_beat_A13
+	   	   	   	 user_clones=global.total_clones_A13
+	   clones_to_beat=global.max_clones_A13
+	    rating= global.rating_A13
 	  
     break;
     case Rm_A14:
-       var start_index =18;
-      var  key_count = 2;
+       start_index =18;
+      key_count = 2;
 	  	    	  	  	  	    
-	  var cam_start_index = 25;
-      var  cam_count = 2;
+	  cam_start_index = 25;
+      cam_count = 2;
 	  
-	  	  var user_time=global.last_time_A14
-	   var time_to_beat=global.time_to_beat_A14
-	   	   	   	 var user_clones=global.total_clones_A14
-	   var clones_to_beat=global.max_clones_A14
-	   var rating= global.rating_A14
+	  	  user_time=global.last_time_A14
+	   time_to_beat=global.time_to_beat_A14
+	   	   	   	 user_clones=global.total_clones_A14
+	   clones_to_beat=global.max_clones_A14
+	   rating= global.rating_A14
     break;
     case Rm_A15:
-       var start_index =20;
-      var  key_count = 2;
+       start_index =20;
+      key_count = 2;
 	    	    	  	  	  	    
-	  var cam_start_index = 27;
-      var  cam_count = 2;
+	  cam_start_index = 27;
+      cam_count = 2;
 	  
-	  	  var user_time=global.last_time_A15
-	   var time_to_beat=global.time_to_beat_A15
-	   	   	   	 var user_clones=global.total_clones_A15
-	   var clones_to_beat=global.max_clones_A15
-	    var rating= global.rating_A15
+	  	  user_time=global.last_time_A15
+	   time_to_beat=global.time_to_beat_A15
+	   	   	   	 user_clones=global.total_clones_A15
+	   clones_to_beat=global.max_clones_A15
+	    rating= global.rating_A15
 	  
     break;
     case Rm_A16:
-       var start_index =22;
-      var  key_count = 1;
+       start_index =22;
+      key_count = 1;
 	      	    	  	  	  	    
-	  var cam_start_index = 29;
-      var  cam_count = 4;
+	  cam_start_index = 29;
+      cam_count = 4;
 	  
-	  	  var user_time=global.last_time_A16
-	   var time_to_beat=global.time_to_beat_A16
-	   	   	   	 var user_clones=global.total_clones_A16
-	   var clones_to_beat=global.max_clones_A16
-	   var rating= global.rating_A16
+	  	  user_time=global.last_time_A16
+	   time_to_beat=global.time_to_beat_A16
+	   	   	   	 user_clones=global.total_clones_A16
+	   clones_to_beat=global.max_clones_A16
+	   rating= global.rating_A16
 	  
     break;
     case Rm_A17:
-       var start_index =23;
-      var  key_count = 2;
+       start_index =23;
+      key_count = 2;
 	      	    	  	  	  	    
-	  var cam_start_index = 33;
-      var  cam_count = 3;
+	  cam_start_index = 33;
+      cam_count = 3;
 	  
-	  	  var user_time=global.last_time_A17
-	   var time_to_beat=global.time_to_beat_A17
-	   	   	   	 var user_clones=global.total_clones_A17
-	   var clones_to_beat=global.max_clones_A17
-	    var rating= global.rating_A17
+	  	  user_time=global.last_time_A17
+	   time_to_beat=global.time_to_beat_A17
+	   	   	   	 user_clones=global.total_clones_A17
+	   clones_to_beat=global.max_clones_A17
+	    rating= global.rating_A17
 	  
     break;
     case Rm_A18:
-       var start_index =25;
-      var  key_count = 1;
+       start_index =25;
+      key_count = 1;
 	      	    	  	  	  	    
-	  var cam_start_index = 36;
-      var  cam_count = 2;
+	  cam_start_index = 36;
+      cam_count = 2;
 	  
-	  	  var user_time=global.last_time_A18
-	   var time_to_beat=global.time_to_beat_A18
-	   	   	   	 var user_clones=global.total_clones_A18
-	   var clones_to_beat=global.max_clones_A18
-	    var rating= global.rating_A18
+	  	  user_time=global.last_time_A18
+	   time_to_beat=global.time_to_beat_A18
+	   	   	   	 user_clones=global.total_clones_A18
+	   clones_to_beat=global.max_clones_A18
+	    rating= global.rating_A18
 	  
     break;
     case Rm_A19:
-       var start_index =26;
-      var  key_count = 1;
+       start_index =26;
+      key_count = 1;
 	  
-	  	  var cam_start_index = 38;
-      var  cam_count = 3;
+	  	  cam_start_index = 38;
+      cam_count = 3;
 	  
 	  
-	  	  var user_time=global.last_time_A19
-	   var time_to_beat=global.time_to_beat_A19
-	   	   	   	 var user_clones=global.total_clones_A19
-	   var clones_to_beat=global.max_clones_A19
-	    var rating= global.rating_A19
+	  	  user_time=global.last_time_A19
+	   time_to_beat=global.time_to_beat_A19
+	   	   	   	 user_clones=global.total_clones_A19
+	   clones_to_beat=global.max_clones_A19
+	    rating= global.rating_A19
 	  
     break;
     case Rm_A20:
-       var start_index =27;
-      var  key_count = 1;
+       start_index =27;
+      key_count = 1;
 	    
-	  	  var cam_start_index = 41;
-      var  cam_count = 4;
+	  	  cam_start_index = 41;
+      cam_count = 4;
 	
-		  var user_time=global.last_time_A20
-	   var time_to_beat=global.time_to_beat_A20
-	   	   	   	 var user_clones=global.total_clones_A20
-	   var clones_to_beat=global.max_clones_A20
-	    var rating= global.rating_A20
+		  user_time=global.last_time_A20
+	   time_to_beat=global.time_to_beat_A20
+	   	   	   	 user_clones=global.total_clones_A20
+	   clones_to_beat=global.max_clones_A20
+	    rating= global.rating_A20
 	
+	    break;
+    case Rm_V120_1:
+       start_index = 25;
+       key_count = 2;
+       cam_start_index = 36;
+       cam_count = 2;
     break;
-}
+    case Rm_V120_2:
+       start_index = 25;
+       key_count = 2;
+       cam_start_index = 38;
+       cam_count = 3;
+    break;
+    case Rm_V120_3:
+       start_index = 25;
+       key_count = 3;
+       cam_start_index = 41;
+       cam_count = 4;
+    break;
+	}
 
 
 	

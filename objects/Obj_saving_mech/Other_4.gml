@@ -1,6 +1,6 @@
 
 
-global.sc_count = 40;
+global.sc_count = 43;
 global.sc_unlocked = array_create(global.sc_count, 0);
 
 // Default: first scenario unlocked
