@@ -11,7 +11,7 @@
 
 **Squareheads** is a 2D platformer-puzzle game built in **GameMaker Studio 2 (GML)**. The player controls a square-shaped hero who escapes levels by creating looping clones of their own movement and using those clones as platforms, puzzle solvers, and cooperative shooters.
 
-The game is currently a **functional prototype** with 40 playable levels (20 in Stage A, 20 in Stage B), a rating system, save persistence, and a boss. It does not yet have complete documentation, and several systems contain known debug artifacts and open design questions.
+The game is currently a **functional prototype** with 43 playable levels (20 in Stage A, 20 in Stage B, plus 3 v1.20 continuation levels), a rating system, save persistence, and a boss. It does not yet have complete documentation, and several systems contain known debug artifacts and open design questions.
 
 ---
 
@@ -38,7 +38,7 @@ Squaredheads/
 │   ├── Script_save_progress/ ← INI save system
 │   ├── Script_save_ratings/  ← Per-criterion rating save
 │   └── ...
-├── rooms/                    ← Level rooms (Rm_A1..Rm_A20, Rm_B1..Rm_B20, menus)
+├── rooms/                    ← Level rooms (Rm_A1..Rm_A20, Rm_B1..Rm_B20, Rm_V120_1..Rm_V120_3, menus)
 ├── sprites/                  ← All sprite assets
 ├── fonts/                    ← Fnt_textbox, Fnt_timer, Small
 ├── sounds/                   ← Audio assets
@@ -101,7 +101,7 @@ global.damageItems[]        // Objects that kill the hero
 global.FxItems[]            // Objects that stop bullets (Obj_receiver)
 global.effectivness         // Effectiveness door counter — incremented by Obj_receiver (Filled state) and Obj_powercell (contact); decremented on timeout or door exit
 global.current_clones       // Live clone count tracker
-global.sc_rooms[]           // Array of room references [Rm_A1..Rm_B20]
+global.sc_rooms[]           // Array of room references [Rm_A1..Rm_B20, Rm_V120_1..Rm_V120_3]
 global.sc_unlocked[]        // Level unlock flags
 ```
 
@@ -160,6 +160,7 @@ The following areas were identified but not fully reverse-engineered in this ses
 - ~~**`Obj_future_hero`**~~ — **DELETED.** Non-functional leftover from an older build. Removed from project.
 - **Enemy AI:** `Script_move_state_enemy_1` — content not read in full.
 - **Stage B levels (Rm_B1–Rm_B20):** Level structure, new mechanics introduced, difficulty curve.
+- **v1.20 levels (Rm_V120_1–Rm_V120_3):** Three added continuation levels after `Rm_B20`. `Rm_B20` completion opens a proximity door to `Rm_V120_1`; the new rooms chain `Rm_V120_1 -> Rm_V120_2 -> Rm_V120_3`.
 
 ---
 

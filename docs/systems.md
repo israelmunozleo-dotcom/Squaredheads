@@ -541,4 +541,57 @@ Aunque el comentario dice "120px spacing", la distancia real usada es 35 px.
 
 ---
 
+## Sistema actualizado: Level Progression v1.20
+
+### Archivos revisados / modificados
+- `objects/Obj_game_manager/Create_0.gml`
+- `objects/Obj_saving_mech/Other_4.gml`
+- `objects/Obj_scenario_button/Step_0.gml`
+- `objects/Obj_tutorial_manager/Draw_0.gml`
+- `rooms/Rm_B20/Rm_B20.yy`
+- `rooms/Rm_V120_1/Rm_V120_1.yy`
+- `rooms/Rm_V120_2/Rm_V120_2.yy`
+- `rooms/Rm_V120_3/Rm_V120_3.yy`
+
+### Estado actual
+
+La progresión de escenarios ahora contiene 43 entradas:
+
+- `Rm_A1` a `Rm_A20`
+- `Rm_B1` a `Rm_B20`
+- `Rm_V120_1` a `Rm_V120_3`
+
+`global.sc_count` fue ampliado a 43 tanto en `Obj_game_manager/Create_0.gml` como en `Obj_saving_mech/Other_4.gml`. `global.sc_rooms[]` conserva todos los niveles existentes y agrega los tres niveles v1.20 al final.
+
+### Flujo de salida
+
+`Rm_B20` conserva su boss y su flujo existente: al derrotar al boss, el boss cae, se destruye y deja disponible la puerta. La puerta no cambia automáticamente de room al matar al boss; el jugador debe entrar en ella. Esa puerta ahora apunta a `Rm_V120_1`.
+
+Los nuevos niveles se encadenan así:
+
+`Rm_B20 -> Rm_V120_1 -> Rm_V120_2 -> Rm_V120_3`
+
+`Rm_V120_3` regresa a `Rm_Select_stage_1`.
+
+### Unlocks y panel de resultados
+
+`Obj_tutorial_manager/Draw_0.gml` ahora reconoce índices de desbloqueo para:
+
+- `Rm_B18` = 37
+- `Rm_B19` = 38
+- `Rm_B20` = 39
+- `Rm_V120_1` = 40
+- `Rm_V120_2` = 41
+- `Rm_V120_3` = 42
+
+El panel de resultados tenía datos de rating/tiempo/clones solo para `Rm_A1` a `Rm_A20`. Para evitar crashes en niveles B/v1.20, ahora inicializa valores por defecto (`rating = 0`, tiempos y clones en 0) antes del switch, y los niveles v1.20 declaran sus rangos de llaves/cámaras.
+
+### Riesgos / deuda técnica
+
+- El selector visible de `Rm_Select_stage_1` sigue teniendo 20 botones de escenario. Aunque el arreglo de progreso ya tiene 43 entradas, falta una solución UX clara para seleccionar B/v1.20 directamente desde menú.
+- Los niveles v1.20 usan fallback de rating porque el sistema de rating persistente sigue modelado alrededor de `Rm_A1` a `Rm_A20`.
+- Las llaves/cámaras de v1.20 reutilizan índices existentes de los arrays guardados para evitar ampliar los archivos de persistencia de collectibles en esta pasada.
+
+---
+
 *Systems not yet analyzed in depth: Camera system, Cinematic system, Language system, Radar system, Power-up system (jump/shoot variants).*

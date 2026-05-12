@@ -304,8 +304,8 @@ Disabled, Iddle, Moving, Jumping, Damaged, Shooting, Shielded, Vulnerable, Dropp
 **Key globals initialized:**
 - All `global.controlersEnabled`, `global.shootingEnabled`, etc. (capability flags)
 - `global.Solids`, `global.damageItems`, `global.FxItems` arrays
-- `global.sc_unlocked[]` — level unlock state (40 entries)
-- `global.sc_rooms[]` — room references (Rm_A1 to Rm_B20)
+- `global.sc_unlocked[]` — level unlock state (43 entries)
+- `global.sc_rooms[]` — room references (Rm_A1 to Rm_B20, then Rm_V120_1 to Rm_V120_3)
 - Per-level rating, time, clone count, key, and camera tracking variables
 - All enums: `PlayerState`, `EnemyState`, `GunState`, `BigStructureState`, `ButtonType`, etc.
 - Language flags: `global.esp`, `global.eng`, `global.chi`, etc.

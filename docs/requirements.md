@@ -9,7 +9,7 @@
 
 ## Project Overview
 
-Squareheads is a 2D platformer-puzzle game built in GameMaker Studio 2. The player controls a square-shaped hero who must escape short, self-contained levels by using a **cloning mechanic**: recording movement sequences that play back in a loop as autonomous clones. The game contains at minimum 40 playable levels organized in 2 stages (A and B) of 20 levels each, plus a meta-progression layer with ratings, per-level scoring, and collectibles.
+Squareheads is a 2D platformer-puzzle game built in GameMaker Studio 2. The player controls a square-shaped hero who must escape short, self-contained levels by using a **cloning mechanic**: recording movement sequences that play back in a loop as autonomous clones. The game contains 43 playable levels in the current build: 20 Stage A levels, 20 Stage B levels, and 3 v1.20 continuation levels (`Rm_V120_1`–`Rm_V120_3`), plus a meta-progression layer with ratings, per-level scoring, and collectibles.
 
 The game supports **keyboard + mouse** input and **gamepad** input (tested on standard Xbox-style controllers). An early language selection system is present in the game manager, covering Spanish, English, Chinese, Japanese, Russian, French, German, and Italian — though only `global.esp = true` is activated in the current build.
 

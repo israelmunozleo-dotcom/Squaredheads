@@ -240,9 +240,9 @@
 - **Status:** `[ ]`
 
 ### T-028: Implementar selección de Stage B en el menú
-- **Spec:** Pendiente — 20 niveles de Stage B existen (Rm_B1–Rm_B20) pero no hay evidencia de que el flujo de selección los alcance correctamente.
-- **Action:** Verificar que `Rm_Select_stage_*` conecte correctamente a los niveles B. Analizar el selector de escenario en el menú para confirmar que las 40 entradas del array `global.sc_rooms[]` son accesibles.
-- **Done when:** El jugador puede seleccionar y jugar cualquier nivel B desde el menú de selección.
+- **Spec:** Pendiente — 20 niveles de Stage B existen (Rm_B1–Rm_B20) y v1.20 agrega 3 niveles más (`Rm_V120_1`–`Rm_V120_3`), pero la UI visible del selector sigue basada en 20 botones.
+- **Action:** Verificar que `Rm_Select_stage_*` conecte correctamente a los niveles B y v1.20. Analizar el selector de escenario en el menú para confirmar que las 43 entradas del array `global.sc_rooms[]` son accesibles con una UI clara, no solo por índice interno.
+- **Done when:** El jugador puede seleccionar y jugar cualquier nivel B y v1.20 desde el menú de selección.
 - **Status:** `[ ]`
 
 ---

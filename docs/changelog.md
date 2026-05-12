@@ -187,6 +187,30 @@ El error original indicaba que Dash y Disparo compartían el mismo botón RB. **
 
 ---
 
+## [V120-LEVELS] — 2026-05-12 — Added Three v1.20 Continuation Levels
+
+**Type:** Feature  
+**Scope:** Rooms, level progression, save/unlock state  
+**Author:** Codex
+
+Added three new playable rooms for version 1.20:
+
+- `Rm_V120_1`
+- `Rm_V120_2`
+- `Rm_V120_3`
+
+The existing `Rm_B18`, `Rm_B19`, and `Rm_B20` remain in the playable progression. The scenario list now contains 43 entries: `Rm_A1..Rm_A20`, `Rm_B1..Rm_B20`, then `Rm_V120_1..Rm_V120_3`.
+
+`Rm_B20` now points its `Obj_tutorial_manager.selectedRoom` and `Obj_door.selectedRoom` to `Rm_V120_1`. Boss defeat still uses the existing flow: killing the boss makes the door available, and the player enters the door to continue. The v1.20 rooms then chain `Rm_V120_1 -> Rm_V120_2 -> Rm_V120_3`.
+
+The progression globals and loader were expanded from 40 to 43 entries. `Obj_tutorial_manager` now recognizes `Rm_B18`, `Rm_B19`, `Rm_B20`, and the three v1.20 rooms for unlock progression. Result-screen fallback values were added so non-A-series rooms do not crash when no A-series rating exists.
+
+**Files modified:** `SQ_HD_18.yyp`, `SQ_HD_18.resource_order`, `objects/Obj_game_manager/Create_0.gml`, `objects/Obj_saving_mech/Other_4.gml`, `objects/Obj_scenario_button/Step_0.gml`, `objects/Obj_tutorial_manager/Draw_0.gml`, `rooms/Rm_B20/Rm_B20.yy`, `rooms/Rm_V120_1/Rm_V120_1.yy`, `rooms/Rm_V120_2/Rm_V120_2.yy`, `rooms/Rm_V120_3/Rm_V120_3.yy`
+
+**Open items introduced:** The stage-select screen still has only 20 visible scenario buttons in `Rm_Select_stage_1`; controller navigation can index all 43 entries, but direct visible selection for entries 21-43 remains a UI follow-up.
+
+---
+
 ## [SDD-INIT] — 2026-05-11 — Initial Documentation Pass
 
 **Type:** Documentation  
