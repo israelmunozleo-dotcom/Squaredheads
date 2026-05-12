@@ -2,7 +2,8 @@
 if (recording){
 	
 draw_sprite(Spr_recording,-1,start_x,start_y)	
-sprite_index=Spr_C1_hero
+sprite_index=global.hero_sprite
+image_blend=global.hero_tint
 
 	
 }

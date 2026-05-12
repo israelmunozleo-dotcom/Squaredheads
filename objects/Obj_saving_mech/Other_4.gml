@@ -1,6 +1,6 @@
 
 
-global.sc_count = 40;
+global.sc_count = 43;
 global.sc_unlocked = array_create(global.sc_count, 0);
 
 // Default: first scenario unlocked
@@ -24,6 +24,9 @@ if (file_exists("levels_1.ini")) {
 
 Script_load_keys()
 Script_load_cams()
+Script_load_wallet()
+Script_load_skins()
+Script_apply_hero_skin()
 Script_load_times()
 Script_load_clones()
 Script_load_ratings()

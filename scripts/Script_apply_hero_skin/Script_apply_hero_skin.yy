@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script_apply_hero_skin",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script_apply_hero_skin",
+  "parent":{
+    "name":"SQ_HD_18",
+    "path":"SQ_HD_18.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

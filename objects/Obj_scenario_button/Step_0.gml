@@ -93,7 +93,7 @@ switch room{
     global.sc_index = clamp(
         global.sc_index + dir,
         0,
-        19
+        global.sc_count - 1
     );
 	
 	break;
